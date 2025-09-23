@@ -1,0 +1,59 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ES2022",
+    "moduleResolution": "node",
+    "lib": ["ES2022", "DOM"],
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "strict": false,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "resolveJsonModule": true,
+    "allowSyntheticDefaultImports": true,
+    "baseUrl": "./src",
+    "paths": {
+      "@/*": ["*"],
+      "@types/*": ["types/*"],
+      "@interfaces/*": ["interfaces/*"],
+      "@services/*": ["services/*"],
+      "@engines/*": ["engines/*"],
+      "@networks/*": ["networks/*"],
+      "@utils/*": ["utils/*"],
+      "@universal-life-protocol/core": ["../universal-life-protocol/packages/universal-life-core/dist"],
+      "@universal-life-protocol/core/client": ["../universal-life-protocol/packages/universal-life-core/dist/client"],
+      "@universal-life-protocol/core/interfaces": ["../universal-life-protocol/packages/universal-life-core/dist/interfaces"],
+      "@universal-life-protocol/core/types": ["../universal-life-protocol/packages/universal-life-core/dist/types"],
+      "@universal-life-protocol/core/utils": ["../universal-life-protocol/packages/universal-life-core/dist/utils"],
+      "@universal-life-protocol/core/legacy": ["../universal-life-protocol/packages/universal-life-core/dist/legacy"],
+      "@universal-life-protocol/hypergraph": ["../universal-life-protocol/packages/universal-life-hypergraph/dist"],
+      "@universal-life-protocol/hypergraph/axioms": ["../universal-life-protocol/packages/universal-life-hypergraph/dist/axioms"],
+      "@universal-life-protocol/hypergraph/vectors": ["../universal-life-protocol/packages/universal-life-hypergraph/dist/vectors"],
+      "@universal-life-protocol/hypergraph/p2p": ["../universal-life-protocol/packages/universal-life-hypergraph/dist/p2p"],
+      "@universal-life-protocol/hypergraph/trie": ["../universal-life-protocol/packages/universal-life-hypergraph/dist/trie"],
+      "@universal-life-protocol/hypergraph/consensus": ["../universal-life-protocol/packages/universal-life-hypergraph/dist/consensus"],
+      "@universal-life-protocol/hypergraph/legacy": ["../universal-life-protocol/packages/universal-life-hypergraph/dist/legacy"],
+      "@universal-life-protocol/network": ["../universal-life-protocol/packages/universal-life-network/dist"],
+      "@universal-life-protocol/network/p2p": ["../universal-life-protocol/packages/universal-life-network/dist/p2p"],
+      "@universal-life-protocol/network/mqtt": ["../universal-life-protocol/packages/universal-life-network/dist/mqtt"],
+      "@universal-life-protocol/network/consensus": ["../universal-life-protocol/packages/universal-life-network/dist/consensus"],
+      "@universal-life-protocol/network/visualization": ["../universal-life-protocol/packages/universal-life-network/dist/visualization"],
+      "@universal-life-protocol/network/agents": ["../universal-life-protocol/packages/universal-life-network/dist/agents"]
+    }
+  },
+  "include": [
+    "src/**/*"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "**/*.test.ts",
+    "**/*.spec.ts"
+  ]
+}

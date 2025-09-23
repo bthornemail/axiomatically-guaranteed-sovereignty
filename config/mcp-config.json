@@ -1,0 +1,52 @@
+{
+  "mcp": {
+    "server": {
+      "name": "AGS-MCP-Server",
+      "version": "1.0.0",
+      "host": "0.0.0.0",
+      "port": 8080,
+      "protocol": "http"
+    },
+    "services": {
+      "sovereignty": {
+        "enabled": true,
+        "endpoint": "/api/sovereignty",
+        "validation_threshold": 0.946,
+        "consensus_algorithm": "golden-ratio"
+      },
+      "geometric_consensus": {
+        "enabled": true,
+        "endpoint": "/api/consensus",
+        "phi_alignment": true,
+        "hilbert_axioms": true
+      },
+      "axiomatic_validation": {
+        "enabled": true,
+        "endpoint": "/api/axioms",
+        "strict_validation": true,
+        "timeout": 10000
+      }
+    },
+    "connections": {
+      "redis": {
+        "url": "redis://redis:6379",
+        "enabled": true,
+        "pool_size": 10
+      },
+      "mqtt": {
+        "url": "mqtt://mqtt:1883",
+        "enabled": true,
+        "topics": [
+          "ags/sovereignty",
+          "ags/consensus",
+          "ags/axioms"
+        ]
+      }
+    },
+    "logging": {
+      "level": "info",
+      "format": "json",
+      "output": "/app/data/mcp.log"
+    }
+  }
+}

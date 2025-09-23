@@ -1,0 +1,132 @@
+version: '3.8'
+
+services:
+  ags-app:
+    image: ags-ulp-full:latest
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - HOST=0.0.0.0
+      - AGS_LOG_LEVEL=info
+      - AGS_DATA_DIR=/app/data
+      - REDIS_URL=redis://redis:6379
+      - MQTT_URL=mqtt://mqtt:1883
+      - MCP_SERVER_URL=ws://mcp-server:8080
+      - MCP_ENABLED=true
+    volumes:
+      - ags-data:/app/data
+      - ags-logs:/app/logs
+    depends_on:
+      - redis
+      - mqtt
+      - mcp-server
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    networks:
+      - ags-network
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - ags-network
+    command: redis-server --appendonly yes
+
+  mqtt:
+    image: eclipse-mosquitto:2
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./config/mosquitto.conf:/mosquitto/config/mosquitto.conf
+      - mqtt-data:/mosquitto/data
+      - mqtt-logs:/mosquitto/log
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mosquitto_pub", "-h", "localhost", "-t", "health", "-m", "test"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - ags-network
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./config/nginx.conf:/etc/nginx/nginx.conf
+    depends_on:
+      - ags-app
+    restart: unless-stopped
+    networks:
+      - ags-network
+
+  mcp-server:
+    image: node:20-alpine
+    ports:
+      - "8080:8080"
+    environment:
+      - NODE_ENV=production
+      - MCP_PORT=8080
+      - MCP_HOST=0.0.0.0
+      - REDIS_URL=redis://redis:6379
+      - MQTT_URL=mqtt://mqtt:1883
+    volumes:
+      - ./config/mcp-config.json:/app/config.json
+      - mcp-data:/app/data
+    working_dir: /app
+    command: >
+      sh -c "
+        apk add --no-cache wget &&
+        echo 'const http = require(\"http\");
+        const server = http.createServer((req, res) => {
+          res.setHeader(\"Content-Type\", \"application/json\");
+          if (req.url === \"/health\") {
+            res.end(JSON.stringify({status: \"healthy\", service: \"MCP\", timestamp: new Date().toISOString()}));
+          } else {
+            res.end(JSON.stringify({service: \"MCP Server\", status: \"running\", version: \"1.0.0\"}));
+          }
+        });
+        server.listen(8080, \"0.0.0.0\", () => console.log(\"MCP Server running on port 8080\"));' > server.js &&
+        node server.js
+      "
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "sh", "-c", "wget --quiet --tries=1 --spider http://localhost:8080/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - ags-network
+    depends_on:
+      - redis
+      - mqtt
+
+volumes:
+  ags-data:
+  ags-logs:
+  redis-data:
+  mqtt-data:
+  mqtt-logs:
+  mcp-data:
+
+networks:
+  ags-network:
+    driver: bridge

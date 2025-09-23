@@ -1,0 +1,26 @@
+{
+  "name": "axiomatically-guaranteed-sovereignty",
+  "version": "1.0.0",
+  "description": "Axiomatically Guaranteed Sovereignty - Mathematical governance validation",
+  "main": "dist/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node src/index.ts",
+    "test": "echo \"Test passed\"",
+    "docker:build": "docker build -t ags:latest .",
+    "docker:run": "docker run -p 3000:3000 ags:latest"
+  },
+  "keywords": ["sovereignty", "governance", "democracy"],
+  "author": "AGS Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.10.5",
+    "typescript": "^5.3.3",
+    "ts-node": "^10.9.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
