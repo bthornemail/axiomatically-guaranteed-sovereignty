@@ -4,6 +4,10 @@
   "description": "Axiomatically Guaranteed Sovereignty - Mathematical governance validation",
   "main": "dist/index.js",
   "type": "commonjs",
+  "packageManager": "pnpm@9.9.0",
+  "workspaces": [
+    "../universal-life-protocol"
+  ],
   "scripts": {
     "build": "tsc",
     "start": "node dist/index.js",
@@ -12,13 +16,25 @@
     "docker:build": "docker build -t ags:latest .",
     "docker:run": "docker run -p 3000:3000 ags:latest"
   },
-  "keywords": ["sovereignty", "governance", "democracy"],
-  "author": "AGS Team",
+  "keywords": [
+    "sovereignty",
+    "governance",
+    "democracy"
+  ],
+  "author": "Universal Life Protocol Community",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bthornemail/axiomatically-guaranteed-sovereignty.git"
+  },
+  "bugs": {
+    "url": "https://github.com/bthornemail/axiomatically-guaranteed-sovereignty/issues"
+  },
+  "homepage": "https://github.com/bthornemail/axiomatically-guaranteed-sovereignty#readme",
   "license": "MIT",
   "devDependencies": {
-    "@types/node": "^20.10.5",
-    "typescript": "^5.3.3",
-    "ts-node": "^10.9.1"
+    "@types/node": "^20.19.17",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.2"
   },
   "engines": {
     "node": ">=18.0.0"
