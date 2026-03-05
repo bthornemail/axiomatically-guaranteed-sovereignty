@@ -21,7 +21,11 @@
     "governance",
     "democracy"
   ],
-  "author": "Universal Life Protocol Community",
+  "author": {
+    "name": "Brian Thorne",
+    "email": "bthornemail@gmail.com",
+    "url": "https://github.com/bthornemail"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/bthornemail/axiomatically-guaranteed-sovereignty.git"
@@ -30,11 +34,10 @@
     "url": "https://github.com/bthornemail/axiomatically-guaranteed-sovereignty/issues"
   },
   "homepage": "https://github.com/bthornemail/axiomatically-guaranteed-sovereignty#readme",
-  "license": "MIT",
-  "fundingUrl": {
-    "Buy Me a Coffee": "https://buymeacoffee.com",
-    "GitHub Sponsor": "https://github.com/sponsors",
-    "Patreon": "https://www.patreon.com/"
+  "license": "GPL-3.0-with-commercial-restrictions",
+  "funding": {
+    "type": "individual",
+    "url": ["https://cash.app/$brianthorne", "https://venmo.com/u/brianthorne"]
   },
   "devDependencies": {
     "@types/node": "^20.19.17",
